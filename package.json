@@ -1,0 +1,17 @@
+{
+  "name": "kafka-chat",
+  "version": "1.0.0",
+  "description": "Learning project: Kafka-backed chat producer + consumer in Node.",
+  "type": "commonjs",
+  "scripts": {
+    "kafka:up": "docker compose up -d",
+    "kafka:down": "docker compose down",
+    "topic:create": "docker exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --topic chat-messages --partitions 3 --replication-factor 1",
+    "topic:describe": "docker exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic chat-messages",
+    "send": "NODE_NO_WARNINGS=1 node producer.js",
+    "listen": "NODE_NO_WARNINGS=1 node consumer.js"
+  },
+  "dependencies": {
+    "kafkajs": "^2.2.4"
+  }
+}
